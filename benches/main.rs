@@ -78,9 +78,7 @@ fn snapshot_check_benchmarks(c: &mut Criterion) {
     });
 
     group.bench_function("check: medium text (matching)", |b| {
-        b.iter(|| {
-            black_box(store.check("medium-match", medium_content.as_bytes(), &config))
-        })
+        b.iter(|| black_box(store.check("medium-match", medium_content.as_bytes(), &config)))
     });
 
     let medium_different: String = (1..=100)
@@ -94,13 +92,15 @@ fn snapshot_check_benchmarks(c: &mut Criterion) {
         .collect();
 
     group.bench_function("check: medium text (10% different)", |b| {
-        b.iter(|| {
-            black_box(store.check("medium-match", medium_different.as_bytes(), &config))
-        })
+        b.iter(|| black_box(store.check("medium-match", medium_different.as_bytes(), &config)))
     });
 
     group.finish();
 }
 
-criterion_group!(benches, snapshot_store_benchmarks, snapshot_check_benchmarks);
+criterion_group!(
+    benches,
+    snapshot_store_benchmarks,
+    snapshot_check_benchmarks
+);
 criterion_main!(benches);
