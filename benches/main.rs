@@ -7,9 +7,9 @@
 //! See: /docs/BENCHMARKING_STANDARDS.md
 
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
-use snapshot_comparison::{SnapshotManager, SnapshotConfig, compare_snapshots};
-use tempfile::TempDir;
+use snapshot_comparison::{compare_snapshots, SnapshotConfig, SnapshotManager};
 use std::path::PathBuf;
+use tempfile::TempDir;
 
 fn create_temp_dir() -> TempDir {
     tempfile::tempdir().expect("Failed to create temp dir")
@@ -56,27 +56,31 @@ fn snapshot_comparison_benchmarks(c: &mut Criterion) {
     let small_a = "line 1\nline 2\nline 3";
     let small_b = "line 1\nline 2 modified\nline 3";
 
-    let medium_a: String = (1..=100).map(|i| format!("line {}", i)).collect::<Vec<_>>().join("\n");
-    let medium_b: String = (1..=100).map(|i| {
-        if i % 10 == 0 { format!("line {} modified", i) } else { format!("line {}", i) }
-    }).collect::<Vec<_>>().join("\n");
+    let medium_a: String = (1..=100)
+        .map(|i| format!("line {}", i))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let medium_b: String = (1..=100)
+        .map(|i| {
+            if i % 10 == 0 {
+                format!("line {} modified", i)
+            } else {
+                format!("line {}", i)
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
 
     group.bench_function("compare: small text (matching)", |b| {
-        b.iter(|| {
-            black_box(compare_snapshots(small_a, small_a))
-        })
+        b.iter(|| black_box(compare_snapshots(small_a, small_a)))
     });
 
     group.bench_function("compare: small text (different)", |b| {
-        b.iter(|| {
-            black_box(compare_snapshots(small_a, small_b))
-        })
+        b.iter(|| black_box(compare_snapshots(small_a, small_b)))
     });
 
     group.bench_function("compare: medium text (10% different)", |b| {
-        b.iter(|| {
-            black_box(compare_snapshots(&medium_a, &medium_b))
-        })
+        b.iter(|| black_box(compare_snapshots(&medium_a, &medium_b)))
     });
 
     group.finish();
