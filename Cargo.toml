@@ -5,9 +5,10 @@ edition = "2021"
 description = "Snapshot testing utility for regression detection with integrated diff output"
 license = "MIT"
 repository = "https://github.com/tuulbelt/snapshot-comparison"
-homepage = "https://github.com/tuulbelt/snapshot-comparison"
+homepage = "https://github.com/tuulbelt/snapshot-comparison#readme"
 documentation = "https://github.com/tuulbelt/snapshot-comparison#readme"
 readme = "README.md"
+# Report issues at: https://github.com/tuulbelt/tuulbelt/issues
 keywords = ["tuulbelt", "snapshot", "testing", "diff", "regression"]
 categories = ["command-line-utilities", "development-tools::testing"]
 
@@ -31,7 +32,12 @@ path = "src/main.rs"
 output-diffing-utility = { git = "https://github.com/tuulbelt/output-diffing-utility" }
 
 [dev-dependencies]
-# None - uses built-in test framework
+criterion = "0.5"
+tempfile = "3"
+
+[[bench]]
+name = "main"
+harness = false
 
 [profile.release]
 opt-level = 3
