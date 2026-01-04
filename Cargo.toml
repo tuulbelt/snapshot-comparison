@@ -32,7 +32,12 @@ path = "src/main.rs"
 output-diffing-utility = { git = "https://github.com/tuulbelt/output-diffing-utility" }
 
 [dev-dependencies]
-# None - uses built-in test framework
+criterion = "0.5"
+tempfile = "3"
+
+[[bench]]
+name = "main"
+harness = false
 
 [profile.release]
 opt-level = 3
